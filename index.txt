@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEO 101E - Term Work | Mert Samet Çalışkan</title>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --primary-dark: #093154;
+            --secondary: #008080;
+            --bg: #f4f7fa;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --accent-bg: #e0f2fe;
+            --error-bg: #fef2f2;
+            --error-border: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 24px 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .title-area h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .title-area p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .student-badge {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+        }
+
+        .student-badge strong {
+            display: block;
+            font-size: 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding: 10px 20px;
+        }
+
+        .nav-container a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 8px 14px;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-container a:hover {
+            background: var(--accent-bg);
+            color: var(--primary);
+        }
+
+        .nav-container a.home-btn {
+            background: var(--accent-bg);
+            color: var(--primary-dark);
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1150px;
+            margin: 24px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+            scroll-margin-top: 70px;
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+            border-bottom: 2px solid var(--accent-bg);
+            padding-bottom: 8px;
+        }
+
+        .card p.desc {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        /* Form Elements */
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.15);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 12px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #006666;
+        }
+
+        .result-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border-left: 4px solid var(--secondary);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        .result-box.error {
+            background: var(--error-bg);
+            border-left-color: var(--error-border);
+            color: #991b1b;
+        }
+
+        /* Grids */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .sub-panel {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            background: #fcfdfe;
+            overflow-x: auto;
+        }
+
+        .sub-panel h3 {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .input-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Matrix Styles */
+        .matrix-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .matrix-controls > div {
+            min-width: 130px;
+        }
+
+        .matrices-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .matrix-scroll {
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .matrix-grid {
+            display: grid;
+            gap: 6px;
+            margin-top: 8px;
+            min-width: max-content;
+        }
+
+        .matrix-grid input {
+            width: 56px;
+            min-width: 52px;
+            text-align: center;
+            padding: 6px 4px;
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            text-align: center;
+        }
+
+        th {
+            background: var(--accent-bg);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        td input {
+            min-width: 85px;
+            text-align: center;
+        }
+
+        .coord-table {
+            min-width: 440px;
+            margin-bottom: 12px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            .title-area h1 {
+                font-size: 1.2rem;
+            }
+            .card {
+                padding: 16px;
+            }
+            .matrices-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header id="home">
+    <div class="header-container">
+        <div class="title-area">
+            <h1>GEO 101E - Introduction to Information Technologies</h1>
+            <p>Istanbul Technical University | Faculty of Civil Engineering | Department of Geomatics Engineering — Term Work</p>
+            <p>Instructor: Adil Enis Arslan</p>
+        </div>
+        <div class="student-badge">
+            <strong>Student: Mert Samet Çalışkan</strong>
+            <span>Student ID: 010250623</span><br>
+            <span>Faculty of Civil Engineering</span><br>
+            <span>Geomatics Engineering</span>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="home-btn">&larr; Personal Page (Home)</a>
+        <a href="#matrix-section">Matrix Calculation</a>
+        <a href="#fundamental-section">Fundamental Calculations</a>
+        <a href="#transform-section">Coordinate Transformation</a>
+        <a href="#trig-section">Trigonometry (Deg & Grad)</a>
+    </div>
+</nav>
+
+<main>
+    <!-- 1. Matrix Multiplication -->
+    <section class="card" id="matrix-section">
+        <h2>1. Matrix Multiplication (Up to 5x5)</h2>
+        <p class="desc">Select matrix dimensions (1 to 5, supporting matrix × vector and matrix × matrix), fill in all cells for Matrix A and Matrix B, and compute C = A × B.</p>
+        
+        <div class="matrix-controls">
+            <div>
+                <label for="matRowsA">Rows of A (m)</label>
+                <select id="matRowsA" onchange="generateMatrixInputs()">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+            <div>
+                <label for="matColsA">Cols of A / Rows of B (n)</label>
+                <select id="matColsA" onchange="generateMatrixInputs()">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+            <div>
+                <label for="matColsB">Cols of B (p)</label>
+                <select id="matColsB" onchange="generateMatrixInputs()">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="matrices-wrapper">
+            <div class="sub-panel">
+                <h3>Matrix A</h3>
+                <div class="matrix-scroll">
+                    <div id="matrixAContainer" class="matrix-grid"></div>
+                </div>
+            </div>
+            <div class="sub-panel">
+                <h3>Matrix B</h3>
+                <div class="matrix-scroll">
+                    <div id="matrixBContainer" class="matrix-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="multiplyMatrices()">Multiply Matrices (C = A × B)</button>
+        <div id="matrixResult" class="result-box">Result Matrix C will appear here.</div>
+    </section>
+
+    <!-- 2. Fundamental Geodetic Calculations -->
+    <section class="card" id="fundamental-section">
+        <h2>2. Fundamental Geodetic Calculations</h2>
+        <p class="desc">Compute coordinates of Point B from Point A, distance, and azimuth (1st Fundamental), or compute distance and azimuth between two known points (2nd Fundamental).</p>
+
+        <div class="two-col">
+            <!-- Forward / 1st Fundamental -->
+            <div class="sub-panel">
+                <h3>1st Fundamental (Forward Calculation)</h3>
+                <div class="input-grid-2">
+                    <div>
+                        <label for="f_xa">X<sub>A</sub> (m)</label>
+                        <input type="number" id="f_xa" value="1000" step="any">
+                    </div>
+                    <div>
+                        <label for="f_ya">Y<sub>A</sub> (m)</label>
+                        <input type="number" id="f_ya" value="2000" step="any">
+                    </div>
+                    <div>
+                        <label for="f_sab">Distance S<sub>AB</sub> (m)</label>
+                        <input type="number" id="f_sab" value="150" min="0" step="any">
+                    </div>
+                    <div>
+                        <label for="f_tab">Azimuth t<sub>AB</sub> (grad)</label>
+                        <input type="number" id="f_tab" value="50" step="any">
+                    </div>
+                </div>
+                <button class="btn" onclick="calcForward()">Calculate X<sub>B</sub>, Y<sub>B</sub></button>
+                <div id="forwardResult" class="result-box">X<sub>B</sub> and Y<sub>B</sub> will appear here.</div>
+            </div>
+
+            <!-- Inverse / 2nd Fundamental -->
+            <div class="sub-panel">
+                <h3>2nd Fundamental (Inverse Calculation)</h3>
+                <div class="input-grid-2">
+                    <div>
+                        <label for="i_xa">X<sub>A</sub> (m)</label>
+                        <input type="number" id="i_xa" value="1000" step="any">
+                    </div>
+                    <div>
+                        <label for="i_ya">Y<sub>A</sub> (m)</label>
+                        <input type="number" id="i_ya" value="2000" step="any">
+                    </div>
+                    <div>
+                        <label for="i_xb">X<sub>B</sub> (m)</label>
+                        <input type="number" id="i_xb" value="1106.066" step="any">
+                    </div>
+                    <div>
+                        <label for="i_yb">Y<sub>B</sub> (m)</label>
+                        <input type="number" id="i_yb" value="2106.066" step="any">
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="calcInverse()">Calculate S<sub>AB</sub>, t<sub>AB</sub></button>
+                <div id="inverseResult" class="result-box">S<sub>AB</sub> and t<sub>AB</sub> will appear here.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Coordinate Transformation -->
+    <section class="card" id="transform-section">
+        <h2>3. 2D Coordinate Transformation (2 Common Points)</h2>
+        <p class="desc">Enter local (x, y) and target/global (X, Y) coordinates for 2 common control points, then enter a new point (x<sub>P</sub>, y<sub>P</sub>) to transform it.</p>
+
+        <div class="table-responsive">
+            <table class="coord-table">
+                <thead>
+                    <tr>
+                        <th>Point</th>
+                        <th>Local x (m)</th>
+                        <th>Local y (m)</th>
+                        <th>Target X (m)</th>
+                        <th>Target Y (m)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Point 1</strong></td>
+                        <td><input type="number" id="t_x1" value="100" step="any"></td>
+                        <td><input type="number" id="t_y1" value="100" step="any"></td>
+                        <td><input type="number" id="t_X1" value="5100" step="any"></td>
+                        <td><input type="number" id="t_Y1" value="8100" step="any"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Point 2</strong></td>
+                        <td><input type="number" id="t_x2" value="200" step="any"></td>
+                        <td><input type="number" id="t_y2" value="100" step="any"></td>
+                        <td><input type="number" id="t_X2" value="5100" step="any"></td>
+                        <td><input type="number" id="t_Y2" value="8200" step="any"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="input-grid-2" style="max-width: 420px;">
+            <div>
+                <label for="t_xp">New Point Local x<sub>P</sub> (m)</label>
+                <input type="number" id="t_xp" value="150" step="any">
+            </div>
+            <div>
+                <label for="t_yp">New Point Local y<sub>P</sub> (m)</label>
+                <input type="number" id="t_yp" value="150" step="any">
+            </div>
+        </div>
+
+        <button class="btn" onclick="calcTransformation()">Transform New Point Coordinates</button>
+        <div id="transformResult" class="result-box">Transformed coordinates (X<sub>P</sub>, Y<sub>P</sub>) will appear here.</div>
+    </section>
+
+    <!-- 4. Trigonometry & Degree-Grad Conversion -->
+    <section class="card" id="trig-section">
+        <h2>4. Trigonometric Values (Degrees & Grads)</h2>
+        <p class="desc">Enter 4 angles in degrees to compute sin, cos, and tan in degrees, convert each angle to grads (gon), and compute sin, cos, and tan in grads.</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Angle (Degree)</th>
+                        <th>sin (deg)</th>
+                        <th>cos (deg)</th>
+                        <th>tan (deg)</th>
+                        <th>Converted (Grad)</th>
+                        <th>sin (grad)</th>
+                        <th>cos (grad)</th>
+                        <th>tan (grad)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><input type="number" id="deg1" value="30" step="any"></td>
+                        <td id="sin_d1">-</td>
+                        <td id="cos_d1">-</td>
+                        <td id="tan_d1">-</td>
+                        <td id="grad1">-</td>
+                        <td id="sin_g1">-</td>
+                        <td id="cos_g1">-</td>
+                        <td id="tan_g1">-</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><input type="number" id="deg2" value="45" step="any"></td>
+                        <td id="sin_d2">-</td>
+                        <td id="cos_d2">-</td>
+                        <td id="tan_d2">-</td>
+                        <td id="grad2">-</td>
+                        <td id="sin_g2">-</td>
+                        <td id="cos_g2">-</td>
+                        <td id="tan_g2">-</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><input type="number" id="deg3" value="60" step="any"></td>
+                        <td id="sin_d3">-</td>
+                        <td id="cos_d3">-</td>
+                        <td id="tan_d3">-</td>
+                        <td id="grad3">-</td>
+                        <td id="sin_g3">-</td>
+                        <td id="cos_g3">-</td>
+                        <td id="tan_g3">-</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><input type="number" id="deg4" value="90" step="any"></td>
+                        <td id="sin_d4">-</td>
+                        <td id="cos_d4">-</td>
+                        <td id="tan_d4">-</td>
+                        <td id="grad4">-</td>
+                        <td id="sin_g4">-</td>
+                        <td id="cos_g4">-</td>
+                        <td id="tan_g4">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn" onclick="calcTrigonometry()">Calculate All 4 Angles</button>
+    </section>
+</main>
+
+<script>
+    // 1. Matrix Generation & Multiplication (preserves existing values on resize & resets old result)
+    function generateMatrixInputs() {
+        const rA = parseInt(document.getElementById('matRowsA').value);
+        const cA = parseInt(document.getElementById('matColsA').value);
+        const cB = parseInt(document.getElementById('matColsB').value);
+
+        const contA = document.getElementById('matrixAContainer');
+        const contB = document.getElementById('matrixBContainer');
+
+        // Save existing values before regenerating
+        const savedA = {};
+        const savedB = {};
+        for (let i = 0; i < 5; i++) {
+            for (let j = 0; j < 5; j++) {
+                const elA = document.getElementById(`A_${i}_${j}`);
+                if (elA) savedA[`${i}_${j}`] = elA.value;
+
+                const elB = document.getElementById(`B_${i}_${j}`);
+                if (elB) savedB[`${i}_${j}`] = elB.value;
+            }
+        }
+
+        contA.style.gridTemplateColumns = `repeat(${cA}, minmax(52px, 1fr))`;
+        contB.style.gridTemplateColumns = `repeat(${cB}, minmax(52px, 1fr))`;
+
+        contA.innerHTML = '';
+        contB.innerHTML = '';
+
+        for (let i = 0; i < rA; i++) {
+            for (let j = 0; j < cA; j++) {
+                const inp = document.createElement('input');
+                inp.type = 'number';
+                inp.step = 'any';
+                inp.id = `A_${i}_${j}`;
+                const key = `${i}_${j}`;
+                inp.value = (key in savedA) ? savedA[key] : ((i === j) ? 1 : (i + j + 1));
+                contA.appendChild(inp);
+            }
+        }
+
+        for (let i = 0; i < cA; i++) {
+            for (let j = 0; j < cB; j++) {
+                const inp = document.createElement('input');
+                inp.type = 'number';
+                inp.step = 'any';
+                inp.id = `B_${i}_${j}`;
+                const key = `${i}_${j}`;
+                inp.value = (key in savedB) ? savedB[key] : ((i === j) ? 2 : 1);
+                contB.appendChild(inp);
+            }
+        }
+
+        // Reset old result box when dimensions change
+        const resultBox = document.getElementById('matrixResult');
+        resultBox.classList.remove('error');
+        resultBox.innerHTML = 'Dimensions updated. Click "Multiply Matrices (C = A × B)" to calculate.';
+    }
+
+    function multiplyMatrices() {
+        const rA = parseInt(document.getElementById('matRowsA').value);
+        const cA = parseInt(document.getElementById('matColsA').value);
+        const cB = parseInt(document.getElementById('matColsB').value);
+        const resultBox = document.getElementById('matrixResult');
+
+        const A = [];
+        const B = [];
+
+        for (let i = 0; i < rA; i++) {
+            A[i] = [];
+            for (let j = 0; j < cA; j++) {
+                const rawVal = document.getElementById(`A_${i}_${j}`).value.trim();
+                const numVal = parseFloat(rawVal);
+                if (rawVal === '' || isNaN(numVal)) {
+                    resultBox.classList.add('error');
+                    resultBox.innerHTML = `<strong>Error:</strong> Matrix A cell (${i + 1}, ${j + 1}) is empty or invalid. Please fill in all matrix cells.`;
+                    return;
+                }
+                A[i][j] = numVal;
+            }
+        }
+
+        for (let i = 0; i < cA; i++) {
+            B[i] = [];
+            for (let j = 0; j < cB; j++) {
+                const rawVal = document.getElementById(`B_${i}_${j}`).value.trim();
+                const numVal = parseFloat(rawVal);
+                if (rawVal === '' || isNaN(numVal)) {
+                    resultBox.classList.add('error');
+                    resultBox.innerHTML = `<strong>Error:</strong> Matrix B cell (${i + 1}, ${j + 1}) is empty or invalid. Please fill in all matrix cells.`;
+                    return;
+                }
+                B[i][j] = numVal;
+            }
+        }
+
+        resultBox.classList.remove('error');
+        let html = `<strong>Result Matrix C (${rA}×${cB}):</strong><table style="margin-top:8px; min-width:auto;">`;
+        for (let i = 0; i < rA; i++) {
+            html += '<tr>';
+            for (let j = 0; j < cB; j++) {
+                let sum = 0;
+                for (let k = 0; k < cA; k++) {
+                    sum += A[i][k] * B[k][j];
+                }
+                html += `<td>${Number(sum.toFixed(4))}</td>`;
+            }
+            html += '</tr>';
+        }
+        html += '</table>';
+        resultBox.innerHTML = html;
+    }
+
+    // 2. Fundamental Geodetic Calculations
+    function calcForward() {
+        const xa = parseFloat(document.getElementById('f_xa').value);
+        const ya = parseFloat(document.getElementById('f_ya').value);
+        const sab = parseFloat(document.getElementById('f_sab').value);
+        const tabGrad = parseFloat(document.getElementById('f_tab').value);
+        const resBox = document.getElementById('forwardResult');
+
+        if ([xa, ya, sab, tabGrad].some(isNaN)) {
+            resBox.classList.add('error');
+            resBox.innerHTML = '<strong>Error:</strong> Please enter valid numeric values for all fields.';
+            return;
+        }
+
+        if (sab < 0) {
+            resBox.classList.add('error');
+            resBox.innerHTML = '<strong>Error:</strong> Horizontal distance S<sub>AB</sub> cannot be negative.';
+            return;
+        }
+
+        resBox.classList.remove('error');
+        const rad = tabGrad * (Math.PI / 200);
+        const xb = xa + sab * Math.cos(rad);
+        const yb = ya + sab * Math.sin(rad);
+
+        resBox.innerHTML = `
+            <strong>Calculated Coordinates of Point B:</strong><br>
+            X<sub>B</sub> = ${xb.toFixed(4)} m &nbsp;|&nbsp; Y<sub>B</sub> = ${yb.toFixed(4)} m
+        `;
+    }
+
+    function calcInverse() {
+        const xa = parseFloat(document.getElementById('i_xa').value);
+        const ya = parseFloat(document.getElementById('i_ya').value);
+        const xb = parseFloat(document.getElementById('i_xb').value);
+        const yb = parseFloat(document.getElementById('i_yb').value);
+        const resBox = document.getElementById('inverseResult');
+
+        if ([xa, ya, xb, yb].some(isNaN)) {
+            resBox.classList.add('error');
+            resBox.innerHTML = '<strong>Error:</strong> Please enter valid numeric values for all fields.';
+            return;
+        }
+
+        const dx = xb - xa;
+        const dy = yb - ya;
+        const sab = Math.hypot(dx, dy);
+
+        if (sab === 0) {
+            resBox.classList.add('error');
+            resBox.innerHTML = '<strong>Error:</strong> Point A and Point B have identical coordinates (S<sub>AB</sub> = 0). Azimuth t<sub>AB</sub> is undefined.';
+            return;
+        }
+
+        resBox.classList.remove('error');
+        let azGrad = Math.atan2(dy, dx) * (200 / Math.PI);
+        if (azGrad < 0) azGrad += 400;
+
+        resBox.innerHTML = `
+            <strong>Calculated Distance & Azimuth:</strong><br>
+            S<sub>AB</sub> = ${sab.toFixed(4)} m &nbsp;|&nbsp; t<sub>AB</sub> = ${azGrad.toFixed(4)} grad
+        `;
+    }
+
+    // 3. 2D Helmert Similarity Transformation (2 Common Points)
+    function calcTransformation() {
+        const x1 = parseFloat(document.getElementById('t_x1').value);
+        const y1 = parseFloat(document.getElementById('t_y1').value);
+        const X1 = parseFloat(document.getElementById('t_X1').value);
+        const Y1 = parseFloat(document.getElementById('t_Y1').value);
+
+        const x2 = parseFloat(document.getElementById('t_x2').value);
+        const y2 = parseFloat(document.getElementById('t_y2').value);
+        const X2 = parseFloat(document.getElementById('t_X2').value);
+        const Y2 = parseFloat(document.getElementById('t_Y2').value);
+
+        const xp = parseFloat(document.getElementById('t_xp').value);
+        const yp = parseFloat(document.getElementById('t_yp').value);
+        const resBox = document.getElementById('transformResult');
+
+        if ([x1, y1, X1, Y1, x2, y2, X2, Y2, xp, yp].some(isNaN)) {
+            resBox.classList.add('error');
+            resBox.innerHTML = '<strong>Error:</strong> Please fill in all coordinate fields.';
+            return;
+        }
+
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const dX = X2 - X1;
+        const dY = Y2 - Y1;
+        const denom = dx * dx + dy * dy;
+
+        if (denom === 0) {
+            resBox.classList.add('error');
+            resBox.innerHTML = '<strong>Error:</strong> Common Point 1 and Point 2 cannot have identical local coordinates.';
+            return;
+        }
+
+        resBox.classList.remove('error');
+        const a = (dx * dX + dy * dY) / denom;
+        const b = (dx * dY - dy * dX) / denom;
+        const X0 = X1 - (a * x1 - b * y1);
+        const Y0 = Y1 - (b * x1 + a * y1);
+
+        const XP = X0 + a * xp - b * yp;
+        const YP = Y0 + b * xp + a * yp;
+
+        resBox.innerHTML = `
+            <strong>Transformation Parameters:</strong> a = ${a.toFixed(6)}, b = ${b.toFixed(6)}, X<sub>0</sub> = ${X0.toFixed(4)}, Y<sub>0</sub> = ${Y0.toFixed(4)}<br>
+            <strong>Transformed New Point P:</strong> X<sub>P</sub> = ${XP.toFixed(4)} m &nbsp;|&nbsp; Y<sub>P</sub> = ${YP.toFixed(4)} m
+        `;
+    }
+
+    // 4. Trigonometry (Degrees & Grads)
+    function cleanZero(val) {
+        return (Math.abs(val) < 1e-12 ? 0 : val).toFixed(6);
+    }
+
+    function formatTrigTan(radVal, unitAngle, rightAngle) {
+        const mod = Math.abs(unitAngle % (rightAngle * 2));
+        if (Math.abs(mod - rightAngle) < 1e-9) {
+            return 'Undefined (∞)';
+        }
+        return cleanZero(Math.tan(radVal));
+    }
+
+    function calcTrigonometry() {
+        const cols = ['sin_d', 'cos_d', 'tan_d', 'grad', 'sin_g', 'cos_g', 'tan_g'];
+
+        for (let i = 1; i <= 4; i++) {
+            const rawVal = document.getElementById(`deg${i}`).value.trim();
+            const deg = parseFloat(rawVal);
+
+            // Clear row if input is empty or invalid
+            if (rawVal === '' || isNaN(deg)) {
+                cols.forEach(prefix => {
+                    document.getElementById(`${prefix}${i}`).textContent = '-';
+                });
+                continue;
+            }
+
+            // Degree calculations
+            const radFromDeg = deg * (Math.PI / 180);
+            document.getElementById(`sin_d${i}`).textContent = cleanZero(Math.sin(radFromDeg));
+            document.getElementById(`cos_d${i}`).textContent = cleanZero(Math.cos(radFromDeg));
+            document.getElementById(`tan_d${i}`).textContent = formatTrigTan(radFromDeg, deg, 90);
+
+            // Convert Degree to Grad (1 deg = 10/9 grad)
+            const grad = deg * (10 / 9);
+            document.getElementById(`grad${i}`).textContent = (Math.abs(grad) < 1e-12 ? 0 : grad).toFixed(4);
+
+            // Grad calculations
+            const radFromGrad = grad * (Math.PI / 200);
+            document.getElementById(`sin_g${i}`).textContent = cleanZero(Math.sin(radFromGrad));
+            document.getElementById(`cos_g${i}`).textContent = cleanZero(Math.cos(radFromGrad));
+            document.getElementById(`tan_g${i}`).textContent = formatTrigTan(radFromGrad, grad, 100);
+        }
+    }
+
+    // Initialize defaults on load
+    window.onload = function() {
+        generateMatrixInputs();
+        multiplyMatrices();
+        calcForward();
+        calcInverse();
+        calcTransformation();
+        calcTrigonometry();
+    };
+</script>
+
+</body>
+</html>
